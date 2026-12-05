@@ -11,7 +11,9 @@ export async function onRequest({ request, next }) {
   const url = new URL(request.url);
   if (url.hostname === PAGES_DEV || url.hostname === WWW) {
     url.protocol = "https:"; url.hostname = CANONICAL; url.port = "";
-    return Response.redirect(url.toString(), 301);
+    // HSTS on the redirect too (Cloudflare Security Insights 12-03: www.j2wtalent.com had none); same value as _headers
+    return new Response(null, { status: 301, headers: { Location: url.toString(),
+      "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload" } });
   }
   return next();
 }
