@@ -10,7 +10,10 @@ export default {
             sameAs: ["https://williejackson.com/", "https://www.linkedin.com/in/willieljackson/",
                      "https://abernathymagazine.com/author/williejackson/", "https://www.wikidata.org/wiki/Q142087430"] },
   publisher: "organization",
-  org: { name: "Jackson Talent Strategies", logo: "/icons/icon-512.png" },
+  // Organization facts for JSON-LD, only what the site itself states: the footer and About say "Based in Dallas"
+  // (no street address is published), and the contact form is the way to reach the business.
+  org: { name: "Jackson Talent Strategies", logo: "/icons/icon-512.png", contactUrl: "/contact/",
+         address: { addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" } },
   linkedin: "https://www.linkedin.com/in/willieljackson/",
   themeColor: "#f4f7fb",                // the page background, oklch(0.975 0.006 250)
   colorScheme: "light",
