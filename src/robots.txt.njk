@@ -10,16 +10,17 @@ Disallow: /
 # AI policy (Will, 2026-11-05): AI search and answers may read and cite this site; model training may not.
 # specification.website agent-readiness/robots-for-ai-crawlers + content-signals
 {#- Every known AI-training crawler is named, not only the big seven: an unnamed one falls through to "User-agent: *
-    Allow: /", which Ahrefs reported as an inconsistent training-bot policy (2026-12-14). One group, one Disallow
-    (RFC 9309 groups). Training/dataset tokens from the ai.robots.txt list plus those Ahrefs counts as training bots (2026-12-18). #}
+    Allow: /", which Ahrefs reported as an inconsistent training-bot policy (2026-12-14). Tokens: the ai.robots.txt
+    training/dataset list plus those Ahrefs counts as training bots (2026-12-18). One group per bot: RFC 9309 allows
+    shared groups, but naive parsers (site-audit.py among them) only read a Disallow right after its User-agent. #}
 {%- for bot in ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "CCBot", "meta-externalagent",
     "FacebookBot", "Bytespider", "TikTokSpider", "cohere-training-data-crawler", "DeepSeekBot", "xAI-Bot", "AI2Bot",
     "Ai2Bot-Dolma", "PanguBot", "Timpibot", "omgili", "omgilibot", "Webzio-Extended", "img2dataset", "YandexAdditional",
     "MoonshotBot"] %}
 User-agent: {{ bot }}
-{%- endfor %}
 Disallow: /
-{% for bot in ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"] %}
+{% endfor %}
+{%- for bot in ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"] %}
 User-agent: {{ bot }}
 Allow: /
 {% endfor %}
