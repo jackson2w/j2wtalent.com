@@ -1,0 +1,10 @@
+---
+permalink: /.well-known/security.txt
+eleventyExcludeFromCollections: true
+---
+{#- RFC 9116 (Will 2026-12-15, as williejackson.com 34bd8ec): the contact page is the reporting channel; Expires is a
+    year from each build, so any deploy renews it. -#}
+Contact: {{ site.url }}/contact/
+Expires: {{ "" | yearFromBuild }}
+Preferred-Languages: en
+Canonical: {{ site.url }}/.well-known/security.txt
