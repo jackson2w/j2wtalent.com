@@ -173,8 +173,12 @@ section > h2 { font-size: var(--grt-step-3); line-height: var(--grt-step-lh-3); 
 .about { display: grid; gap: var(--grt-space-lg); align-items: start; margin-block: var(--grt-space-lg) var(--grt-space-xl); }
 @media (min-width: 60rem) { .about { grid-template-columns: minmax(14rem, 22rem) 1fr; gap: var(--grt-space-xl); } }
 .about-photo { margin: 0; max-width: 22rem; }
+/* Framed like a print: a violet line and a pale violet mat, so the light shirt doesn't fade into the page (Will 2026-12-22) */
+.about-photo img { border: 2px solid var(--violet); padding: 9px; background: oklch(0.92 0.04 290); }
+.about-photo figcaption { margin-top: var(--grt-space-xs); color: var(--muted); font-style: italic; }
 .about-copy { max-width: var(--measure); }
-.about h1 { font-size: var(--grt-step-4); line-height: 1.15; font-weight: 380; margin-bottom: var(--grt-space-md); }
+/* -0.07em: the gap above Newsreader's capitals at this line height, so the letter tops meet the photo frame's top edge */
+.about h1 { font-size: var(--grt-step-4); line-height: 1.15; font-weight: 380; margin-block: -0.07em var(--grt-space-md); }
 
 /* Contact */
 .contact-form { max-width: var(--measure); }
