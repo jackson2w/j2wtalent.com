@@ -188,7 +188,7 @@ section > h2 { font-size: var(--grt-step-3); line-height: var(--grt-step-lh-3); 
 .field textarea { resize: vertical; min-height: 10rem; }
 .field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--violet); outline-offset: 1px; border-color: var(--violet); }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.cf-turnstile { min-height: 65px; margin-block: var(--grt-space-sm); }
+.cf-turnstile { min-height: 74px; margin-block: var(--grt-space-sm); }
 .form-status { min-height: var(--grt-step-lh-0); margin: var(--grt-space-sm) 0 0; }
 .form-status[data-kind="ok"] { color: var(--violet); }
 .form-status[data-kind="error"] { color: oklch(0.48 0.17 25); font-weight: 600; font-size: var(--grt-step-1); line-height: var(--grt-step-lh-1); }
