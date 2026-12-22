@@ -7,6 +7,18 @@
   const button = form.querySelector('button[type="submit"]');
   const say = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ""; };
 
+  // Turnstile loads when someone starts on the form, not with the page: it alone cost the contact page 2.3 s of first
+  // paint on a slow phone (PageSpeed 86 against 100 for the home page, 2026-12-22). It is ready long before they finish.
+  let asked = false;
+  const loadCheck = () => {
+    if (asked) return; asked = true;
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; s.async = true; s.dataset.cfasync = "false";
+    s.onerror = () => { asked = false; s.remove(); };
+    document.head.append(s);
+  };
+  for (const e of ["focusin", "pointerdown", "input"]) form.addEventListener(e, loadCheck);
+
   document.getElementById("send-another")?.addEventListener("click", () => {
     document.getElementById("form-sent").hidden = true; form.hidden = false; form.elements.name.focus();
   });
@@ -16,7 +28,7 @@
     if (!form.reportValidity()) return;
     const tokenEl = form.elements["cf-turnstile-response"];
     const token = tokenEl ? tokenEl.value : "";
-    if (!token) { say("One moment: the spam check is still loading. Try again in a few seconds.", "error"); return; }
+    if (!token) { loadCheck(); say("One moment: the spam check is still loading. Try again in a few seconds.", "error"); return; }
     const data = Object.fromEntries(["name", "org", "email", "message", "website"].map((k) => [k, form.elements[k].value]));
     data.token = token;
     button.disabled = true; say("Sending…");

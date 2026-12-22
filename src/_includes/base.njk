@@ -9,9 +9,6 @@
   {%- for s in scripts or [] %}
   <script src="{{ s | fp }}" defer data-cfasync="false"></script>
   {%- endfor %}
-  {%- if turnstile %}
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer data-cfasync="false"></script>
-  {%- endif %}
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
