@@ -2,7 +2,7 @@
 export default {
   name: "Jackson Talent Strategies",
   url: "https://j2wtalent.com",
-  description: "Willie Jackson, talent strategist and facilitator, works with executives and HR leaders on the human side of high-stakes change, leadership and AI.",
+  description: "Willie Jackson helps leaders hear what their teams aren’t telling them. An advisor, facilitator and speaker for high-stakes change.",
   lang: "en-US", locale: "en_US",
   // The same Person williejackson.com describes (its central @id), so the two sites name one entity.
   // alternateName + sameAs mirror williejackson.com's Person (Will approved 2026-11-20).
