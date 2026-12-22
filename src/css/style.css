@@ -142,7 +142,7 @@ section > h2 { font-size: var(--grt-step-3); line-height: var(--grt-step-lh-3); 
 .workshop-card h2 { font-size: var(--grt-step-3); line-height: var(--grt-step-lh-3); margin-bottom: var(--grt-space-xs); }
 .workshop-card h2 a { color: var(--violet); }
 .workshop-card p { max-width: 34rem; }
-.workshop-photo, .wide-photo { margin: 0 0 var(--grt-space-xl); }
+.workshop-photo { margin: 0 0 var(--grt-space-xl); }
 .objectives { max-width: var(--measure); }
 .objectives ul { padding-left: 1.1em; }
 .objectives li + li { margin-top: var(--grt-space-xs); }
