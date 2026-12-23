@@ -6,7 +6,8 @@ export default {
   lang: "en-US", locale: "en_US",
   // The same Person williejackson.com describes (its central @id), so the two sites name one entity.
   // alternateName + sameAs mirror williejackson.com's Person (Will approved 2026-11-20).
-  author: { name: "Willie Jackson", alternateName: "Willie L. Jackson II", url: "https://williejackson.com", id: "https://williejackson.com/#person",
+  author: { name: "Willie Jackson", alternateName: "Willie L. Jackson II",
+            image: { path: "/img/og/willie-jackson-2026.jpg", width: 860, height: 1075, caption: "Willie Jackson, Principal, Jackson Talent Strategies" }, url: "https://williejackson.com", id: "https://williejackson.com/#person",
             sameAs: ["https://williejackson.com/", "https://www.linkedin.com/in/willieljackson/",
                      "https://abernathymagazine.com/author/williejackson/", "https://www.wikidata.org/wiki/Q142087430"] },
   publisher: "organization",
