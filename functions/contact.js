@@ -92,68 +92,7 @@ export async function onRequestPost(context) {
       'Message:',
       message,
     ].join('\n'),
-    HtmlBody: `<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-</head>
-<body style="margin:0;padding:0;">
-<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="padding:40px 16px;">
-  <tr><td align="center">
-
-    <table width="560" cellpadding="0" cellspacing="0" role="presentation" style="max-width:560px;width:100%;background:#ffffff;border-radius:3px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.08);">
-
-      <!-- Header -->
-      <tr>
-        <td align="center" style="background:#0066CC;padding:24px 40px;text-align:center;">
-          <p style="margin:0 0 4px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.75);">Jackson Talent Strategies</p>
-          <p style="margin:0;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);">New Inquiry</p>
-        </td>
-      </tr>
-
-      <!-- Name / Org -->
-      <tr>
-        <td style="padding:36px 40px 0;">
-          <p style="margin:0 0 4px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#0066CC;">From</p>
-          <p style="margin:0;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:20px;font-weight:700;color:#0D0D0D;letter-spacing:-0.01em;">${esc(name)}${org ? `<span style="font-weight:400;color:#555;"> &mdash; ${esc(org)}</span>` : ''}</p>
-        </td>
-      </tr>
-
-      <!-- Details table -->
-      <tr>
-        <td style="padding:24px 40px 0;">
-          <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
-            <tr>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#999;padding:10px 0;border-bottom:1px solid #eeeeee;width:120px;">Name</td>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:14px;color:#1a1a1a;padding:10px 0;border-bottom:1px solid #eeeeee;">${esc(name)}</td>
-            </tr>
-            <tr>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#999;padding:10px 0;border-bottom:1px solid #eeeeee;">Organization</td>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:14px;color:#1a1a1a;padding:10px 0;border-bottom:1px solid #eeeeee;">${esc(org || '—')}</td>
-            </tr>
-            <tr>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#999;padding:10px 0;">Email</td>
-              <td style="font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:14px;padding:10px 0;"><a href="mailto:${esc(email)}" style="color:#0066CC;text-decoration:none;">${esc(email)}</a></td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-
-      <!-- Message -->
-      <tr>
-        <td style="padding:28px 40px 40px;">
-          <p style="margin:0 0 10px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:#0066CC;">Message</p>
-          <div style="background:#f7f7f7;padding:20px 24px;border-radius:3px;font-family:'Space Grotesk',Arial,Helvetica,sans-serif;font-size:15px;color:#1a1a1a;line-height:1.75;white-space:pre-wrap;">${esc(message)}</div>
-        </td>
-      </tr>
-
-    </table>
-  </td></tr>
-</table>
-</body>
-</html>`,
+    HtmlBody: inquiryHtml({ name, org, email, message }),
     MessageStream: 'outbound',
   };
 
@@ -203,6 +142,53 @@ export async function onRequestOptions(context) {
       'Access-Control-Max-Age': '86400',
     },
   });
+}
+
+// The inquiry email Will reads. Same look as the site: violet band, cool white, ink, Newsreader (Georgia where the font
+// is not installed), and the five-line staff between who wrote and what they wrote. Inline styles and tables only,
+// because mail apps drop the rest; no web fonts or images, so nothing loads from outside.
+export function inquiryHtml({ name, org, email, message }) {
+  const serif = "font-family:Newsreader,Georgia,'Times New Roman',serif;";
+  const staffLine = '<div style="height:1px;line-height:1px;font-size:1px;background:#c5c4d1;margin:0 0 5px;">&nbsp;</div>';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>New inquiry</title>
+</head>
+<body style="margin:0;padding:0;background:#ffffff;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation">
+  <tr><td align="center" style="padding:24px 12px;">
+    <table width="600" cellpadding="0" cellspacing="0" border="0" role="presentation" style="width:100%;max-width:600px;table-layout:fixed;background:#f4f7fb;">
+      <tr>
+        <td style="background:#4f3a92;padding:18px 32px 20px;">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" role="presentation"><tr>
+            <td style="${serif}font-size:44px;line-height:48px;font-weight:700;color:#f4f7fb;">J<span style="color:#b9a7f2;">.</span></td>
+            <td align="right" valign="middle" style="${serif}font-size:16px;line-height:22px;color:#f4f7fb;">Jackson Talent Strategies</td>
+          </tr></table>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:36px 32px 28px;word-break:break-word;overflow-wrap:anywhere;">
+          <p style="${serif}margin:0;font-size:30px;line-height:36px;font-weight:500;color:#1f1e2d;">${esc(name)}</p>
+          ${org ? `<p style="${serif}margin:4px 0 0;font-size:18px;line-height:26px;color:#1f1e2d;">${esc(org)}</p>` : ''}
+          <p style="${serif}margin:8px 0 0;font-size:18px;line-height:26px;"><a href="mailto:${esc(encodeURIComponent(email).replace(/%40/g, '@'))}" style="color:#4f3a92;text-decoration:underline;">${esc(email)}</a></p>
+        </td>
+      </tr>
+      <tr><td style="padding:0 32px;" aria-hidden="true">${staffLine.repeat(5)}</td></tr>
+      <tr>
+        <td style="padding:24px 32px 44px;word-break:break-word;overflow-wrap:anywhere;">
+          <p style="${serif}margin:0 0 10px;font-size:16px;line-height:24px;font-style:italic;color:#4f3a92;">How can I help?</p>
+          <p style="${serif}margin:0;font-size:19px;line-height:31px;color:#1f1e2d;">${esc(message).replace(/\r\n|\r|\n/g, '<br>')}</p>
+        </td>
+      </tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>`;
 }
 
 function json(data, status, headers) {
