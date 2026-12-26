@@ -6,6 +6,7 @@ const port = String(20000 + process.pid % 20000);   // its own port, so two chec
 const local = process.argv[2] === "local", base = local ? `http://localhost:${port}` : process.argv[2], out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const srv = local ? spawn("python3", ["-m", "http.server", port, "-d", "_site"], { stdio: "ignore" }) : null;
+process.on("exit", () => srv?.kill());
 const pages = { home: "/", notfound: "/404.html" };                       // the rest come from the sitemap
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
