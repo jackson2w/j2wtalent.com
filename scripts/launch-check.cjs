@@ -16,6 +16,7 @@ function read() {
     wide: document.documentElement.scrollWidth > W,
     over: [...document.querySelectorAll("main *,header *,footer *")].filter((e) => { const x = e.getBoundingClientRect(); return x.width && x.right > W + 1; }).map((e) => e.tagName + e.textContent.trim().slice(0, 20)).slice(0, 3),
     rows: new Set([...document.querySelectorAll(".top nav a")].map((a) => Math.round(a.getBoundingClientRect().top))).size,
+    footRows: new Set([...document.querySelectorAll(".foot nav a")].map((a) => Math.round(a.getBoundingClientRect().top))).size,
     tight: [...document.querySelectorAll("nav a + a")].filter((a) => { const x = a.getBoundingClientRect(), y = a.previousElementSibling.getBoundingClientRect(); return x.top === y.top && x.left - y.right < 12; }).length,
     h1: document.querySelectorAll("h1").length, skips: levels.some((l, i) => i && l > levels[i - 1] + 1),
     noAlt: imgs.filter((i) => !i.alt || !i.getAttribute("width")).length, broken: imgs.filter((i) => !i.naturalWidth).length,
@@ -39,7 +40,7 @@ function read() {
     await jump(0); await wait(w === 1440 || w === 390 ? 1500 : 80);
     const { links, text, meta: m, ...o } = await p.evaluate(read);
     links.forEach((h) => hrefs.add(h)); if (w === 1440) meta[n] = m;
-    if (o.wide || o.over.length || o.rows > 1 || o.tight || o.h1 !== 1 || o.skips || o.noAlt || o.broken || !o.font || errs.length || /preview only|client names stay private|hear & act/i.test(text)) fail(w, n, JSON.stringify(o), errs.join(" | "));
+    if (o.wide || o.over.length || o.rows > 1 || o.tight || o.footRows > 1 || o.h1 !== 1 || o.skips || o.noAlt || o.broken || !o.font || errs.length || /preview only|client names stay private|hear & act/i.test(text)) fail(w, n, JSON.stringify(o), errs.join(" | "));
     if (w === 1440 || w === 390) await p.screenshot({ path: `${out}/${n}-${w}.png`, fullPage: true });
     await p.close();
   }

@@ -130,7 +130,7 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
   .top nav{width:100%;gap:0;justify-content:space-between}
   .top nav a{font-size:clamp(1rem,4.6vw,1.12rem)}
   .top .mark{font-size:1.6rem}.top .mark b{letter-spacing:.323em}
-  .foot nav{gap:0 1.5rem;max-width:19rem;margin-inline:auto}.foot nav a{font-size:.8rem;letter-spacing:.09em}
+  .foot nav{flex-wrap:nowrap;gap:0 clamp(.8rem,5vw,1.5rem)}.foot nav a{font-size:.8rem;letter-spacing:.09em}
 }
 
 
