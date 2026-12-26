@@ -2,9 +2,10 @@
 // Every page at five widths: overflow, one-row menu, headings, images, fonts, console errors; head tags; the contact form with
 // a stand-in for the spam check (nothing is really sent); every internal link. Screenshots at 1440 and 390, tags in meta.json.
 const { chromium } = require("playwright"), fs = require("fs"), { spawn } = require("child_process");
-const local = process.argv[2] === "local", base = local ? "http://localhost:8126" : process.argv[2], out = process.argv[3];
+const port = String(20000 + process.pid % 20000);   // its own port, so two checks at once never read each other's site
+const local = process.argv[2] === "local", base = local ? `http://localhost:${port}` : process.argv[2], out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
-const srv = local ? spawn("python3", ["-m", "http.server", "8126", "-d", "_site"], { stdio: "ignore" }) : null;
+const srv = local ? spawn("python3", ["-m", "http.server", port, "-d", "_site"], { stdio: "ignore" }) : null;
 const pages = { home: "/", notfound: "/404.html" };                       // the rest come from the sitemap
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
