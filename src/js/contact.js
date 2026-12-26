@@ -1,4 +1,4 @@
-// Contact form (j2wtalent.com): posts JSON to the /contact Pages Function, exactly the fields the live form sent
+// Contact form, at the foot of every page: posts JSON to the /contact Pages Function, with the fields the Function reads
 // (name, org, email, message, website = honeypot, token = Turnstile). The Function checks Origin + Turnstile.
 (() => {
   const form = document.getElementById("contact-form");
@@ -7,7 +7,7 @@
   const button = form.querySelector('button[type="submit"]');
   const say = (msg, kind) => { status.textContent = msg; status.dataset.kind = kind || ""; };
 
-  // Turnstile loads when someone starts on the form, not with the page: it alone cost the contact page 2.3 s of first
+  // Turnstile loads when someone starts on the form, not with the page: it alone cost 2.3 s of first
   // paint on a slow phone (PageSpeed 86 against 100 for the home page, 2026-12-22). It is ready long before they finish.
   let asked = false;
   const loadCheck = () => {
@@ -18,10 +18,6 @@
     document.head.append(s);
   };
   for (const e of ["focusin", "pointerdown", "input"]) form.addEventListener(e, loadCheck);
-
-  document.getElementById("send-another")?.addEventListener("click", () => {
-    document.getElementById("form-sent").hidden = true; form.hidden = false; form.elements.name.focus();
-  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();

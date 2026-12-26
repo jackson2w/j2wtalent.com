@@ -2,12 +2,15 @@
 export default {
   name: "Jackson Talent Strategies",
   url: "https://j2wtalent.com",
-  description: "Willie Jackson helps leaders hear what their teams aren’t telling them. An advisor, facilitator and speaker for high-stakes change.",
+  description: "Willie Jackson helps leaders hear (and act on) what their teams are telling them. Executive advisor, expert facilitator and keynote speaker.",
   lang: "en-US", locale: "en_US",
   // The same Person williejackson.com describes (its central @id), so the two sites name one entity.
   // alternateName + sameAs mirror williejackson.com's Person (Will approved 2026-11-20).
   author: { name: "Willie Jackson", alternateName: "Willie L. Jackson II",
-            image: { path: "/img/og/willie-jackson-2026.jpg", width: 860, height: 1075, caption: "Willie Jackson, Principal, Jackson Talent Strategies" }, url: "https://williejackson.com", id: "https://williejackson.com/#person",
+            image: { path: "/img/og/willie-jackson-2026.jpg", width: 860, height: 1075, caption: "Willie Jackson, Principal, Jackson Talent Strategies" }, url: "https://williejackson.com/", id: "https://williejackson.com/#person",
+            jobTitle: "Principal",
+            description: "Executive advisor, expert facilitator and keynote speaker who works with executives and HR leaders on high-stakes change.",
+            knowsAbout: ["Organizational change", "Leadership development", "Talent strategy", "Executive team alignment", "Facilitation"],
             sameAs: ["https://williejackson.com/", "https://www.linkedin.com/in/willieljackson/",
                      "https://abernathymagazine.com/author/williejackson/", "https://www.wikidata.org/wiki/Q142087430"] },
   publisher: "organization",
@@ -16,12 +19,13 @@ export default {
   org: { name: "Jackson Talent Strategies", logo: "/icons/icon-512.png", contactUrl: "/contact/",
          address: { addressLocality: "Dallas", addressRegion: "TX", addressCountry: "US" } },
   linkedin: "https://www.linkedin.com/in/willieljackson/",
-  themeColor: "#f4f7fb",                // the page background, oklch(0.975 0.006 250)
+  themeColor: "#1f1e2d",                // the ink header
+  backgroundColor: "#ffffff",
   colorScheme: "light",
-  ogImage: "/img/og/default.jpg",
-  ogImageAlt: "Willie Jackson smiling as he facilitates a session for a room of seated participants",
+  ogImage: "/img/og/home-2026-12.jpg",
+  ogImageAlt: "Jackson Talent Strategies. I help leaders hear (and act on) what their teams are telling them. Willie Jackson, smiling",
   feed: null,
-  privacy: { controller: "Willie Jackson", contact: "security@jackson2w.com", updated: "2026-11-19" },
+  privacy: { controller: "Willie Jackson", contact: "security@jackson2w.com", updated: "2026-12-25" },
   launched: true,
   // Contact form (unchanged from the live site, 2026-11-19): Turnstile widget, honeypot `website`, POST /contact.
   turnstileSitekey: "0x4AAAAAAGI_7aWaw1JTf3Vp",
@@ -29,7 +33,7 @@ export default {
     { family: "Newsreader", file: "Newsreader-Var.ttf", weight: "200 800", style: "normal", fallback: "georgia", preload: true },
     { family: "Newsreader", file: "Newsreader-Italic-Var.ttf", weight: "200 800", style: "italic", fallback: "georgia", preload: false },
   ],
-  fontExtraText: "“”‘’…·",
+  fontExtraText: "“”‘’…·—",
   analyticsToken: null,
   // The j2wtalent.com zone injects Cloudflare Web Analytics itself (automatic setup, seen live 2026-11-19), so the
   // privacy page must disclose it even though the site sets no token.
@@ -37,7 +41,6 @@ export default {
   ai: { search: "yes", aiInput: "yes", aiTrain: "no" },
   nav: [
     { label: "Services", url: "/services/" },
-    { label: "Workshops", url: "/workshops/" },
     { label: "Work", url: "/work/" },
     { label: "About", url: "/about/" },
     { label: "Contact", url: "/contact/" },

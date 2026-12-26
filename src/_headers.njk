@@ -8,9 +8,11 @@ eleventyExcludeFromCollections: true
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
 {#- j2wtalent: HSTS keeps the live site's includeSubDomains + preload (already served before the rebuild). The Pages
-    project auto-injects Cloudflare Web Analytics, so its two hosts are always allowed (as on the live site since 11-19). -#}
-{%- set cspBase = "default-src 'self'; script-src 'self' 'inline-speculation-rules' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" %}
-  Content-Security-Policy: {{ cspBase | safe }}; require-trusted-types-for 'script'
+    project auto-injects Cloudflare Web Analytics, so its two hosts are always allowed (as on the live site since 11-19). The contact form
+    closes every page, so Turnstile's script and frame are allowed everywhere. No Trusted Types: the widget sets a
+    <script>'s text, which require-trusted-types-for blocks. -#}
+{%- set cspBase = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" %}
+  Content-Security-Policy: {{ cspBase | safe }}
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Resource-Policy: same-site
@@ -21,12 +23,6 @@ eleventyExcludeFromCollections: true
 {%- if not site.launched %}
   X-Robots-Tag: noindex, nofollow
 {%- endif %}
-
-# Contact: Cloudflare Turnstile's script and frame. No Trusted Types here: the real widget sets a <script>'s text,
-# which require-trusted-types-for blocks (williejackson.com launch night, 2026-11-18). The test sitekey never runs it.
-/contact/
-  ! Content-Security-Policy
-  Content-Security-Policy: {{ cspBase | replace("script-src 'self'", "script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com") | replace("object-src", "frame-src https://challenges.cloudflare.com; object-src") | safe }}
 
 # The project's pages.dev address is never indexed (Google ranked it for Will's name, 2026-11-03).
 https://:project.pages.dev/*

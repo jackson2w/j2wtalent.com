@@ -6,11 +6,20 @@ eleventyExcludeFromCollections: true
 
 > {{ site.description }}
 
-{% if collections.posts and collections.posts.length %}## Posts
+Willie Jackson works with executives and HR leaders on high-stakes change. Based in Dallas, working with clients globally.
 
-{% for p in collections.posts | reverse %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }}): {{ p.data.description }}
+## Services
+
+{% for s in jts.services %}- [{{ s.title }}]({{ site.url }}/services/#{{ s.slug }}): {{ s.body }}
 {% endfor %}
-{% endif %}## Pages
+Formats: {% for f in jts.formats %}{{ f.name }}{% if not loop.last %}, {% endif %}{% endfor %}.
 
-{% for p in collections.all %}{% if p.data.title and p.url and not p.data.noindex and p.url != "/404.html" and not ("posts" in (p.data.tags or [])) %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }}): {{ p.data.description }}
+## Selected work
+
+{% for c in jts.cases %}- [{{ c.title }}]({{ site.url }}/work/#{{ c.slug }}): {{ c.sector }}. {{ c.focus }}.
+{% endfor %}
+## Pages
+
+- [Home]({{ site.url }}/)
+{% for p in collections.all | sort(false, true, "url") %}{% if p.url != "/" and not p.data.noindex %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }}): {{ p.data.description }}
 {% endif %}{% endfor %}

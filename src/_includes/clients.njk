@@ -1,0 +1,4 @@
+<section class="band white clients">
+  <h2>I’ve worked with leaders at the following organizations <em>(and many more):</em></h2>
+  <p class="names">{% for c in jts.clients %}{% if loop.last %}<span>and {{ c }}.</span>{% else %}<span>{{ c }},</span> {% endif %}{% endfor %}</p>
+</section>

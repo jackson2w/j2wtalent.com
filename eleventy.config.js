@@ -25,6 +25,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("yearFromBuild", () => { const d = new Date(); d.setUTCFullYear(d.getUTCFullYear() + 1); return d.toISOString().slice(0, 10) + "T00:00:00Z"; });
   eleventyConfig.addFilter("readablePrivacyDate", (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
   eleventyConfig.addFilter("stripTags", (s) => String(s).replace(/<[^>]+>/g, ""));
+  // JSON-LD helpers: 2026-12-25 from a front matter date, a copy of an object with more keys, numbered references to nodes
+  eleventyConfig.addFilter("isoDay", (d) => new Date(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("merge", (o, extra) => ({ ...o, ...extra }));
+  eleventyConfig.addFilter("ldList", (nodes) => nodes.map((n, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": n["@id"] } })));
   eleventyConfig.addPlugin(rss);
   return { dir: { input: "src", includes: "_includes", data: "_globals", output: "_site" } };
 }

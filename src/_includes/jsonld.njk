@@ -1,47 +1,51 @@
-{#- schema.org JSON-LD, one @graph per page, cross-linked by @id (seo/structured-data, seo/breadcrumbs). -#}
+{#- schema.org JSON-LD: one @graph per page, cross-linked by @id. Only facts the pages themselves state.
+    The person is the same entity williejackson.com describes (its central @id). The business is an Organization, not
+    ProfessionalService: that is a LocalBusiness, which needs a street address, and none is published.
+    Testimonials carry no Review markup on purpose: Google ignores reviews a business publishes about itself. -#}
 {%- set canonical = site.url + page.url -%}
-{#- j2wtalent: the person is the same entity williejackson.com describes (its central @id), so both sites point at one
-    node; the business is an Organization founded by him. Not ProfessionalService: that is a LocalBusiness, which
-    Google's rich results test fails without a street address, and this practice publishes none (Ahrefs 2026-12-14). -#}
-{%- set photo = { "@type": "ImageObject", "@id": site.url + "/#headshot", "url": site.url + site.author.image.path, "contentUrl": site.url + site.author.image.path,
-    "width": site.author.image.width, "height": site.author.image.height, "caption": site.author.image.caption } -%}
-{%- set person = { "@type": "Person", "@id": site.author.id, "name": site.author.name, "alternateName": site.author.alternateName, "url": site.author.url,
-    "jobTitle": "Principal, Jackson Talent Strategies", "worksFor": { "@id": site.url + "/#org" }, "image": photo, "sameAs": site.author.sameAs } -%}
-{%- set orgNode = { "@type": "Organization", "@id": site.url + "/#org", "name": site.org.name, "url": site.url + "/",
-    "description": site.description, "founder": { "@id": site.author.id }, "employee": { "@id": site.author.id },
-    "logo": { "@type": "ImageObject", "url": site.url + site.org.logo, "width": 512, "height": 512 },
-    "image": site.url + site.ogImage,
+{%- set a = site.author -%}
+{%- set orgId = site.url + "/#org" -%}{%- set siteId = site.url + "/#website" -%}
+{%- set photo = { "@type": "ImageObject", "@id": site.url + "/#headshot", "url": site.url + a.image.path, "contentUrl": site.url + a.image.path,
+    "width": a.image.width, "height": a.image.height, "caption": a.image.caption } -%}
+{%- set person = { "@type": "Person", "@id": a.id, "name": a.name, "alternateName": a.alternateName, "url": a.url, "jobTitle": a.jobTitle,
+    "description": a.description, "worksFor": { "@id": orgId }, "image": photo, "knowsAbout": a.knowsAbout, "sameAs": a.sameAs } -%}
+{%- set services = [] -%}{%- set serviceRefs = [] -%}
+{%- for s in jts.services -%}
+  {%- set sid = site.url + "/services/#" + s.slug -%}
+  {%- set _ = serviceRefs.push({ "@type": "Offer", "itemOffered": { "@type": "Service", "@id": sid, "name": s.title, "url": sid } }) -%}
+  {%- set _ = services.push({ "@type": "Service", "@id": sid, "name": s.title, "serviceType": s.title, "description": s.body, "url": sid,
+      "provider": { "@id": orgId }, "areaServed": "Worldwide", "audience": { "@type": "BusinessAudience", "audienceType": "Executives and HR leaders" } }) -%}
+{%- endfor -%}
+{%- set org = { "@type": "Organization", "@id": orgId, "name": site.org.name, "url": site.url + "/", "description": site.description,
+    "founder": { "@id": a.id }, "employee": { "@id": a.id },
+    "logo": { "@type": "ImageObject", "url": site.url + site.org.logo, "width": 512, "height": 512 }, "image": site.url + site.ogImage,
     "address": { "@type": "PostalAddress", "addressLocality": site.org.address.addressLocality,
       "addressRegion": site.org.address.addressRegion, "addressCountry": site.org.address.addressCountry },
-    "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": site.url + site.org.contactUrl, "availableLanguage": "English" } } -%}
-{%- set pub = person if site.publisher == "person" else orgNode -%}
-{%- set website = { "@type": "WebSite", "@id": site.url + "/#website", "url": site.url + "/", "name": site.name,
-    "description": site.description, "inLanguage": site.lang, "publisher": { "@id": pub["@id"] } } -%}
-{%- set crumbs = [{ "@type": "ListItem", "position": 1, "name": site.name, "item": site.url + "/" }] -%}
-{%- for c in (breadcrumbs or []) -%}
-  {%- set _ = crumbs.push({ "@type": "ListItem", "position": loop.index + 1, "name": c.name, "item": site.url + c.url }) -%}
-{%- endfor -%}
-{%- if page.url != "/" -%}
-  {%- set _ = crumbs.push({ "@type": "ListItem", "position": crumbs.length + 1, "name": title }) -%}
+    "areaServed": "Worldwide",
+    "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "url": site.url + site.org.contactUrl, "availableLanguage": "English" },
+    "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Services", "itemListElement": serviceRefs } } -%}
+{%- set website = { "@type": "WebSite", "@id": siteId, "url": site.url + "/", "name": site.name, "description": site.description,
+    "inLanguage": site.lang, "publisher": { "@id": orgId } } -%}
+{%- set orgShort = { "@type": "Organization", "@id": orgId, "name": site.org.name, "url": site.url + "/", "founder": { "@id": a.id } } -%}
+{%- set personShort = { "@type": "Person", "@id": a.id, "name": a.name, "url": a.url } -%}
+{%- set types = { home: "WebPage", about: "AboutPage", contact: "ContactPage", collection: "CollectionPage" } -%}
+{%- set webpage = { "@type": types[ldKind] or "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": headTitle or title, "description": description,
+    "inLanguage": site.lang, "isPartOf": { "@id": siteId }, "dateModified": updated | isoDay if updated else undefined,
+    "primaryImageOfPage": { "@id": site.url + "/#headshot" } if ldKind == "about" else { "@type": "ImageObject", "url": site.url + (ogImage or site.ogImage), "width": 1200, "height": 630 } } -%}
+{%- if ldKind == "about" -%}{%- set webpage = webpage | merge({ "mainEntity": { "@id": a.id } }) -%}
+{%- elif ldKind == "home" or ldKind == "contact" -%}{%- set webpage = webpage | merge({ "about": { "@id": orgId } }) -%}
+{%- elif ldKind == "services" -%}{%- set webpage = webpage | merge({ "about": { "@id": orgId }, "mainEntity": { "@type": "ItemList", "itemListElement": services | ldList } }) -%}
 {%- endif -%}
-{%- if ldKind == "home" or page.url == "/" -%}
-  {%- set graph = [website, orgNode, person] -%}
-{%- elif ldKind == "about" -%}
-  {%- set graph = [
-    { "@type": "AboutPage", "@id": canonical, "url": canonical, "name": title, "description": description, "inLanguage": site.lang,
-      "isPartOf": { "@id": site.url + "/#website" }, "mainEntity": { "@id": site.author.id }, "primaryImageOfPage": { "@id": site.url + "/#headshot" } },
-    { "@type": "BreadcrumbList", "itemListElement": crumbs }, orgNode, person ] -%}
-{%- elif ldKind == "post" -%}
-  {%- set graph = [
-    { "@type": "BlogPosting", "@id": canonical + "#post", "mainEntityOfPage": canonical, "headline": title,
-      "description": description, "image": [site.url + (ogImage or site.ogImage)], "datePublished": date | dateToRfc3339,
-      "dateModified": (updated or date) | dateToRfc3339, "inLanguage": site.lang,
-      "author": author or { "@id": site.url + "/#person" }, "publisher": { "@id": pub["@id"] }, "isPartOf": { "@id": site.url + "/#website" } },
-    { "@type": "BreadcrumbList", "itemListElement": crumbs }, pub ] -%}
+{%- if page.url == "/" -%}
+  {%- set graph = [website, webpage, org, person] -%}
 {%- else -%}
-  {%- set graph = [
-    { "@type": "CollectionPage" if ldKind == "collection" else ("ContactPage" if ldKind == "contact" else "WebPage"), "@id": canonical, "url": canonical, "name": title,
-      "description": description, "inLanguage": site.lang, "isPartOf": { "@id": site.url + "/#website" } },
-    { "@type": "BreadcrumbList", "itemListElement": crumbs } ] -%}
+  {%- set webpage = webpage | merge({ "breadcrumb": { "@id": canonical + "#breadcrumb" } }) -%}
+  {%- set crumbs = { "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/" }, { "@type": "ListItem", "position": 2, "name": title, "item": canonical }] } -%}
+  {%- set graph = [webpage, crumbs, website] -%}
+  {%- set _ = graph.push(org if ldKind == "about" else orgShort) -%}{%- set _ = graph.push(person if ldKind == "about" else personShort) -%}
+  {%- if ldKind == "services" -%}{%- for s in services -%}{%- set _ = graph.push(s) -%}{%- endfor -%}{%- endif -%}
 {%- endif %}
+  {%- if not noindex %}
   <script type="application/ld+json">{{ { "@context": "https://schema.org", "@graph": graph } | dump | replace("</", "<\\/") | safe }}</script>
+  {%- endif %}

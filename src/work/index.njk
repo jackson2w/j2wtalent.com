@@ -1,40 +1,19 @@
 ---
 layout: base.njk
-title: Selected work
-description: "Three engagements: realigning leaders after a CEO departure, integrating people after an acquisition, talent architecture for a growing fund."
+title: Selected Work
+description: "Aligning leaders after a CEO’s departure, integrating people after an acquisition, and building talent systems for a fast-growing hedge fund."
+ldKind: collection
+ogImage: "/img/og/work-2026-12.jpg"
+ogImageAlt: "Jackson Talent Strategies. Selected Work: a grant-making nonprofit, a multinational media company and a global hedge fund"
+updated: 2026-12-25
 ---
-<header class="page-head">
-  <h1>Selected work</h1>
-  <p class="lede">Client names stay private. The situations are real.</p>
-</header>
-
-{%- for c in jts.cases %}
-<article class="case" id="{{ c.slug }}" aria-labelledby="{{ c.slug }}-h">
-  <header class="case-head">
-    <h2 id="{{ c.slug }}-h">{{ c.title }}</h2>
-    <p class="case-meta">{{ c.sector }}. {{ c.focus }}.</p>
-  </header>
-  <dl class="case-body">
-    <div><dt>The situation</dt><dd>{{ c.situation }}</dd></div>
-    <div><dt>What we did</dt><dd>{{ c.engagement }}</dd></div>
-    <div><dt>What changed</dt><dd><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul></dd></div>
-  </dl>
+<header class="page violet"><h1>Selected Work</h1></header>
+{% for c in jts.cases %}<article class="band {% if loop.index is odd %}white{% else %}mist{% endif %} case" id="{{ c.slug }}" aria-labelledby="{{ c.slug }}-h">
+  <p class="sector">{{ c.sector }}. {{ c.focus }}.</p>
+  <h2 id="{{ c.slug }}-h">{{ c.title }}</h2>
+  <div class="three"><section><h3>The situation</h3><p>{{ c.situation }}</p></section><section><h3>What we did</h3><p>{{ c.engagement }}</p></section><section><h3>What changed</h3><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul></section></div>
 </article>
-{%- endfor %}
-
-{% include "staff.njk" %}
-
-<section class="voices" aria-labelledby="voices-h">
-  <h2 id="voices-h">What clients say</h2>
-  {%- for t in jts.testimonials %}
-  <figure class="voice{% if loop.first %} voice-lead{% endif %}">
-    <blockquote><p>“{{ t.quote }}”</p></blockquote>
-    <figcaption>{{ t.who }}, {{ t.org }}</figcaption>
-  </figure>
-  {%- endfor %}
+{% endfor %}<section class="band mist voices"><h2>What Clients Say</h2>
+  {% for t in jts.testimonials %}<figure{% if loop.first %} class="lead"{% endif %}><blockquote><p>“{{ t.quote }}”</p></blockquote><figcaption>{{ t.who }}, {{ t.org }}</figcaption></figure>{% endfor %}
 </section>
-
-<section class="clients-full" aria-labelledby="clients-h">
-  <h2 id="clients-h">Organizations I’ve worked with</h2>
-  <ul class="client-list">{% for c in jts.clients %}<li>{{ c }}</li>{% endfor %}</ul>
-</section>
+{% include "clients.njk" %}

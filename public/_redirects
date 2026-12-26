@@ -1,2 +1,5 @@
 # The two design-variant copies of the old homepage were deleted 2026-11-19 (Will).
 /jts-* / 301
+# The workshops list became one line on Services in the 2026-12 redesign.
+/workshops /services/ 301
+/workshops/* /services/ 301

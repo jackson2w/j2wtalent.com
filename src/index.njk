@@ -1,66 +1,31 @@
 ---
 layout: base.njk
 title: Jackson Talent Strategies
-description: "Willie Jackson helps leaders hear what their teams aren’t telling them. An advisor, facilitator and speaker for high-stakes change."
+headTitle: "Jackson Talent Strategies · Willie Jackson, Executive Advisor"
+description: "Willie Jackson helps leaders hear (and act on) what their teams are telling them. Executive advisor, expert facilitator and keynote speaker."
 ldKind: home
-mainClass: home
+updated: 2026-12-25
 ---
-<section class="hero">
-  <div class="hero-copy">
-    <h1>I help leaders hear what their teams <span class="turn">aren’t telling&nbsp;them.</span></h1>
-    <p class="lede">I’m Willie Jackson, an advisor, facilitator and speaker. I work with executives and HR leaders through high-stakes change.</p>
-    <p class="actions"><a class="btn" href="/contact/">Start a conversation</a></p>
-  </div>
-  <figure class="hero-photo">
-    <img src="/img/wj-facilitating-nve-room.jpg" alt="Willie Jackson leading My Beautiful Story for a room of seated participants, in front of a lit diamond-pattern backdrop" loading="eager" fetchpriority="high" sizes="(min-width: 60rem) 36vw, 100vw">
-  </figure>
-</section>
-
-<p class="clients">I’ve worked with leaders at {% for c in jts.clients %}{% if loop.last %}and {{ c }}.{% else %}{{ c }}, {% endif %}{% endfor %}</p>
-
-{% include "staff.njk" %}
-
-<section class="services" aria-labelledby="services-h">
-  <h2 id="services-h">What I do</h2>
-  <div class="service-list">
-    {%- for s in jts.services %}
-    <article class="service">
-      <h3><a href="/services/#{{ s.slug }}">{{ s.title }}</a></h3>
-      <p>{{ s.body }}</p>
-    </article>
-    {%- endfor %}
+<section class="hero violet">
+  <h1>I help leaders hear <em>(and act on)</em> what their teams are telling them</h1>
+  <div class="hero-foot">
+    <img class="face" src="/img/willie-jackson-2026-face.jpg" alt="Willie Jackson smiling" loading="eager" eleventy:widths="160,320" sizes="(min-width: 48rem) 152px, 104px">
+    <p class="lede"><strong>Willie Jackson</strong> here—I’m an executive advisor, expert facilitator and keynote speaker. I&nbsp;work with executives and HR leaders on <span class="nb">high-stakes</span> change. <a class="go" href="#contact" aria-label="Start a conversation today. Get in touch. How can I help?"><span class="on" aria-hidden="true">Start a conversation today.</span><span aria-hidden="true">Get in touch.</span><span aria-hidden="true">How can I help?</span></a></p>
   </div>
 </section>
-
-<section class="process" aria-labelledby="process-h">
-  <h2 id="process-h">How an engagement runs</h2>
-  {% include "score.njk" %}
-</section>
-
-<section class="workshops" aria-labelledby="workshops-h">
-  <h2 id="workshops-h"><a href="/workshops/">Workshops</a></h2>
-  <p class="section-intro">{{ jts.workshopsIntro }}</p>
-  {% include "workshop-list.njk" %}
-</section>
-
-<section class="work-teaser" aria-labelledby="work-h">
-  <h2 id="work-h"><a href="/work/">Selected work</a></h2>
-  <ul class="case-links">
-    {%- for c in jts.cases %}
-    <li><a href="/work/#{{ c.slug }}">{{ c.title }}</a> <span class="case-meta">{{ c.sector }}</span></li>
-    {%- endfor %}
+<section class="band white services" id="services">
+  <h2>What I Do</h2>
+  <ul>{% for s in jts.services %}
+    <li><h3><a href="/services/#{{ s.slug }}">{{ s.title }}</a></h3><p>{{ s.body }}</p></li>{% endfor %}
   </ul>
 </section>
-
-{% include "staff.njk" %}
-
-{% set t = jts.testimonials[0] %}
-<figure class="voice voice-lead">
-  <blockquote><p>“{{ t.quote }}”</p></blockquote>
-  <figcaption>{{ t.who }}, {{ t.org }}</figcaption>
-</figure>
-
-<section class="contact-prompt" aria-labelledby="contact-h">
-  <h2 id="contact-h">Get in touch.</h2>
-  <p class="actions"><a class="btn" href="/contact/">Start a conversation</a></p>
+<section class="band mist work" id="work">
+  <h2>Selected Work</h2>
+  <ul>{% for c in jts.cases %}
+    <li><p class="sector">{{ c.sector }}</p><h3><a href="/work/#{{ c.slug }}">{{ c.title }}</a></h3></li>{% endfor %}
+  </ul>
+</section>
+{% include "clients.njk" %}
+{% set t = jts.testimonials[0] %}<section class="band mist voice">
+  <figure><blockquote><p>“{{ t.quote }}”</p></blockquote><figcaption>{{ t.who }}, {{ t.org }}</figcaption></figure>
 </section>

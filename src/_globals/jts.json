@@ -1,37 +1,19 @@
 {
   "services": [
     {
-      "title": "Organizational change facilitation",
+      "title": "Organizational Change Facilitation",
       "body": "Guiding executive teams and entire workforces through complex transitions with clarity and alignment.",
       "slug": "organizational-change-facilitation"
     },
     {
-      "title": "Leadership development",
+      "title": "Leadership Development",
       "body": "Equipping leaders with the emotional intelligence and strategic frameworks they need in high-pressure environments.",
       "slug": "leadership-development"
     },
     {
-      "title": "Talent strategy",
+      "title": "Talent Strategy",
       "body": "Redesigning how you attract, develop, and enable people when the old playbooks no longer apply.",
       "slug": "talent-strategy"
-    }
-  ],
-  "process": [
-    {
-      "title": "Start with a conversation",
-      "body": "You describe what’s happening, what’s been tried, and what success would actually look like."
-    },
-    {
-      "title": "Diagnose before prescribing",
-      "body": "Interviews, observation, and your existing data, to find out what people haven’t told you and what the real problem is."
-    },
-    {
-      "title": "Design the engagement",
-      "body": "Scope, format, and timeline, tailored rather than templated. Some engagements are six-week sprints; others are 18-month partnerships."
-    },
-    {
-      "title": "Work alongside your team",
-      "body": "I’m in the room: leading offsites, coaching leaders weekly, facilitating difficult conversations."
     }
   ],
   "cases": [
@@ -82,7 +64,7 @@
       "org": "Global Technology Company"
     },
     {
-      "quote": "Our workforce spans five generations and a dozen countries. Willie navigated that complexity with a fluency I haven't seen from any other facilitator. He found the common ground without flattening the differences.",
+      "quote": "Our workforce spans five generations and a dozen countries. Willie navigated that complexity with a fluency I haven’t seen from any other facilitator. He found the common ground without flattening the differences.",
       "who": "VP of People",
       "org": "Global Consumer Goods Company"
     },
@@ -94,47 +76,43 @@
   ],
   "clients": [
     "Google",
-    "Nike",
-    "Pfizer",
     "Meta",
+    "Nike",
+    "LinkedIn",
+    "Pfizer",
+    "EY",
     "Verizon",
-    "Bloomberg",
-    "Wharton",
     "Johnson & Johnson",
+    "Bloomberg",
     "Hilton",
-    "Strava",
-    "Chime",
+    "HubSpot",
     "Mailchimp",
-    "Braze",
-    "Mizuho",
+    "Wharton",
+    "Strava",
     "Wellington",
+    "Mizuho",
     "Man Group"
   ],
-  "workshopsIntro": "Sessions I run with leadership teams and whole organizations, on their own or inside a longer engagement.",
-  "formats": {
-    "source": "williejackson.com/about/consulting/ (Will's wording, fetched 2026-11-03)",
-    "items": [
-      {
-        "name": "Interactive Keynotes",
-        "text": "High-energy, bespoke sessions that leave a lasting impact."
-      },
-      {
-        "name": "Fireside Chats",
-        "text": "Fun, engaging dialogue with one or more of your executives."
-      },
-      {
-        "name": "Team Offsites",
-        "text": "A change of scenery can change everything for your team."
-      },
-      {
-        "name": "Workshops",
-        "text": "Deep-dives designed for growth and skill acquisition."
-      },
-      {
-        "name": "Advisory",
-        "text": "I’ve probably seen what you’re dealing with. Let’s talk."
-      }
-    ]
-  },
-  "_source": "Copy from the live j2wtalent.com (Replit build), ported 2026-10-23; cases, testimonials and clients confirmed real and cleared by Will 2026-11-19."
+  "formats": [
+    {
+      "name": "Interactive Keynotes",
+      "text": "High-energy, bespoke sessions that leave a lasting impact."
+    },
+    {
+      "name": "Fireside Chats",
+      "text": "Fun, engaging dialogue with one or more of your executives."
+    },
+    {
+      "name": "Team Offsites",
+      "text": "A change of scenery can change everything for your team."
+    },
+    {
+      "name": "Workshops",
+      "text": "Deep-dives designed for growth and skill acquisition."
+    },
+    {
+      "name": "Advisory",
+      "text": "I’ve probably seen what you’re dealing with. Let’s talk."
+    }
+  ]
 }

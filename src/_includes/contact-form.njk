@@ -1,0 +1,18 @@
+{#- The contact form closes every page. js/contact.js sends it and loads the spam check once someone starts on it. -#}
+<section class="band lilac touch" id="contact" aria-labelledby="contact-h">
+  <h2 id="contact-h" class="vh">Contact</h2>
+  <form id="contact-form" class="contact-form" method="post" action="/contact" novalidate
+        toolname="contact_willie_jackson" tooldescription="Send Willie Jackson (Jackson Talent Strategies) a message about a possible engagement. The visitor reviews and sends it.">
+    <p class="field"><label for="name">Your name</label><input id="name" type="text" name="name" autocomplete="name" required maxlength="200"></p>
+    <p class="field"><label for="org">Organization <span class="opt">(optional)</span></label><input id="org" type="text" name="org" autocomplete="organization" maxlength="200"></p>
+    <p class="field wide"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" required maxlength="200"></p>
+    <p class="field wide"><label for="message">How can I help?</label><textarea id="message" name="message" rows="4" required maxlength="5000"></textarea></p>
+    <p class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></p>
+    <div class="send wide"><button class="btn" type="submit">Send Message</button><div class="cf-turnstile" data-sitekey="{{ site.turnstileSitekey }}" data-action="contact" data-theme="light"></div></div>
+    <p class="form-status wide" role="status" aria-live="polite"></p>
+  </form>
+  <div class="form-sent" id="form-sent" tabindex="-1" hidden>
+    <p class="form-sent-title">Message sent.</p>
+    <p>Thank you. I’ll be in touch within one business day.</p>
+  </div>
+</section>
