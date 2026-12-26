@@ -10,7 +10,7 @@ layout: base.njk
     <p class="by">By <a href="/about/" rel="author">{{ site.author.name }}</a>, <time datetime="{{ date | dateToRfc3339 }}">{{ date | longDate }}</time>. {% if updated and (updated | longDate) != (date | longDate) %}Updated <time datetime="{{ updated | dateToRfc3339 }}">{{ updated | longDate }}</time>. {% endif %}{{ content | minutes }}&nbsp;minute read.</p>
   </header>
   <div class="band white prose copy">
-{{ content | safe }}
+{{ content | leadPhoto | safe }}
   </div>
 </article>
 <section class="band mist writer" aria-labelledby="writer-h">

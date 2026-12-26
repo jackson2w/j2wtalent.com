@@ -22,6 +22,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("longDate", (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Chicago" }));
   const words = (html) => String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
   eleventyConfig.addFilter("words", words);
+  // A photo that opens an article is on the first screen: load it at once.
+  eleventyConfig.addFilter("leadPhoto", (html) => String(html).replace(/^\s*<p><img /, '<p><img loading="eager" fetchpriority="high" '));
   eleventyConfig.addFilter("minutes", (html) => Math.max(1, Math.round(words(html) / 230)));
   // The items under a "References" heading, as plain text, for the citation list in the structured data
   eleventyConfig.addFilter("references", (html) => {
