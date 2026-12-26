@@ -126,7 +126,7 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
 .foot nav a{text-transform:uppercase;letter-spacing:.13em;font-size:.875rem;font-weight:650;text-decoration:none;padding-block:.55rem}
 @media (min-width:48rem){.contact-form{grid-template-columns:1fr 1fr}.wide{grid-column:1/-1}}
 @media (max-width:40rem){
-  .top{gap:.1rem 1rem}
+  .top{gap:.9rem 1rem;justify-content:center}
   .top nav{width:100%;gap:0;justify-content:space-between}
   .top nav a{font-size:clamp(1rem,4.6vw,1.12rem)}
   .top .mark{font-size:1.6rem}.top .mark b{letter-spacing:.323em}
@@ -196,3 +196,6 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
 .prose h2{margin:var(--grt-space-lg) 0 var(--grt-space-sm)}
 picture{display:block}
 .services .proof{margin-top:.7rem;font-size:1.125rem;font-style:italic}
+/* centered logos: take back the letter-space after the last N, so the ink sits in the middle */
+.foot .mark{margin-right:-.275em}
+@media (max-width:40rem){.top .mark{margin-right:-.275em}}
