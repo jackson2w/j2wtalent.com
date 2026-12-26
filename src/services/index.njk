@@ -7,7 +7,7 @@ ogTitle: "Change and Leadership Services"
 ldKind: services
 ogImage: "/img/og/services-2026-12.jpg"
 ogImageAlt: "Jackson Talent Strategies. Services: Organizational Change Facilitation, Leadership Development, Talent Strategy"
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 <header class="page violet"><h1>Services</h1></header>
 <section class="band white services"><h2>What I Do</h2>
@@ -15,6 +15,11 @@ updated: 2026-12-25
     <li id="{{ s.slug }}"><h3>{{ s.title }}</h3><div><p>{{ s.body }}</p>{% for c in jts.cases %}{% if c.slug == s.case %}<p class="proof">Selected Work: <a href="/work/#{{ c.slug }}">{{ c.title }}</a></p>{% endif %}{% endfor %}</div></li>{% endfor %}
   </ul>
 </section>
+<section class="band violet diagnosis" id="diagnosis"><h2>Diagnosis</h2>
+  <p class="lede">Find out what people haven’t told you, in about four weeks.</p>
+  <div class="three"><section><h3>How It Works</h3><p>I hold 10 to 15 private conversations, sit in on a meeting or two, and look at the survey data you already have.</p></section><section><h3>What You Get</h3><p>A private briefing on what I heard, and a short written summary.</p></section><section><h3>What Comes Next</h3><p>We decide together what to act on first.</p></section></div>
+  <p class="diag-foot">Not sure you need it? <a href="/self-check/">Take the self-check</a></p>
+</section>
 <section class="band mist split"><h2>Ways We Can Work Together</h2>
-  <dl class="ways">{% for f in jts.formats %}<div><dt>{{ f.name }}</dt><dd>{{ f.text }}</dd></div>{% endfor %}</dl>
+  <dl class="ways">{% for f in jts.formats %}<div><dt>{% if f.url %}<a href="{{ f.url }}">{{ f.name }}</a>{% else %}{{ f.name }}{% endif %}</dt><dd>{{ f.text }}</dd></div>{% endfor %}</dl>
 </section>

@@ -23,8 +23,8 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  {%- if site.feed %}
-  <link rel="alternate" type="application/atom+xml" title="{{ site.name }}" href="{{ site.feed }}">
+  {%- if hasArticles %}
+  <link rel="alternate" type="application/rss+xml" title="Articles by {{ site.author.name }}" href="{{ site.url }}{{ site.feed }}">
   {%- endif %}
   <meta property="og:site_name" content="{{ site.name }}">
   <meta property="og:locale" content="{{ site.locale }}">
@@ -39,6 +39,17 @@
   <meta property="og:image:alt" content="{{ ogImageAlt or site.ogImageAlt }}">
   {%- if ogType == "article" and date %}
   <meta property="article:published_time" content="{{ date | dateToRfc3339 }}">
+  {%- if updated %}
+  <meta property="article:modified_time" content="{{ updated | dateToRfc3339 }}">
+  {%- endif %}
+  <meta property="article:author" content="{{ site.author.url }}">
+  <meta name="author" content="{{ site.author.name }}">
+  <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+  <meta name="DC.title" content="{{ title }}">
+  <meta name="DC.creator" content="Jackson, Willie">
+  <meta name="DC.date" content="{{ date | isoDay }}">
+  <meta name="DC.publisher" content="{{ site.name }}">
+  <link rel="alternate" type="text/markdown" title="{{ title }}" href="{{ canonical }}index.md">
   {%- endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ ogTitle or title }}">

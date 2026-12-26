@@ -1,0 +1,29 @@
+---
+layout: base.njk
+title: "What Aren’t You Hearing?"
+headTitle: "What Aren’t You Hearing? A Self-Check for Leaders"
+ogTitle: "What Aren’t You Hearing? A Self-Check for Leaders"
+description: "Eight questions for leaders about what your team is and isn’t telling you, with one thing to try this week. Your answers stay private."
+ldKind: page
+ogImage: "/img/og/self-check-2026-12.jpg"
+ogImageAlt: "What aren’t you hearing? A self-check for leaders. Jackson Talent Strategies"
+updated: 2026-12-26
+---
+<header class="page violet long"><h1>What aren’t you hearing?</h1>
+  <p class="lede">Eight questions about the last 30 days. Your answers stay in this browser. Nothing is saved or sent.</p></header>
+<form class="check" id="check" novalidate>{% set n = 0 %}{% for a in selfcheck.areas %}
+  <section class="band {% if loop.index is odd %}white{% else %}mist{% endif %} split" data-area="{{ a.id }}"><h2>{{ a.title }}</h2>
+    <div>{% for q in a.questions %}{% set n = n + 1 %}
+      <fieldset><legend>{{ q }}</legend><div class="picks">{% for o in ["Yes", "No", "Not sure"] %}<label><input type="radio" name="q{{ n }}" value="{{ o }}"><span>{{ o }}</span></label>{% endfor %}</div></fieldset>{% endfor %}{% if loop.last %}
+      <div class="see"><button class="btn" type="submit">See What to Try</button><p class="form-status" role="status" aria-live="polite"></p></div>{% endif %}
+    </div></section>{% endfor %}
+</form>
+<section class="band mist result" id="result" tabindex="-1" aria-labelledby="result-h" hidden>
+  <h2 id="result-h">What to look at first</h2>
+  <dl class="ways">{% for a in selfcheck.areas %}<div data-for="{{ a.id }}"><dt>{{ a.title }}</dt><dd><p class="clear">{{ a.clear }}</p><p class="gap">{{ a.gap }}</p><p class="gap"><strong>Try this week:</strong> {{ a.try }}</p></dd></div>{% endfor %}</dl>
+</section>
+<section class="band violet asks" id="asks"><h2>These are your answers. Would your team answer the same way?</h2>
+  <p>That’s what the <a href="/services/#diagnosis">diagnosis</a> finds out.</p></section>
+<section class="band white prose about-check"><h2>About this self-check</h2>
+  <p>It’s a conversation starter, not a tested assessment. “Not sure” counts: if you can’t say, that’s the place to look.</p>
+  <p>The last question comes from a year-long field experiment. Teams felt safer speaking up a year after their leaders shared criticism they’d been given (<a href="https://doi.org/10.1287/orsc.2021.1498">Coutifaris &amp; Grant, 2022</a>).</p></section>

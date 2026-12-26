@@ -28,13 +28,23 @@
     "inLanguage": site.lang, "publisher": { "@id": orgId } } -%}
 {%- set orgShort = { "@type": "Organization", "@id": orgId, "name": site.org.name, "url": site.url + "/", "founder": { "@id": a.id } } -%}
 {%- set personShort = { "@type": "Person", "@id": a.id, "name": a.name, "url": a.url, "image": photo } -%}
-{%- set types = { home: "WebPage", about: "AboutPage", contact: "ContactPage", collection: "CollectionPage" } -%}
+{%- set types = { home: "WebPage", about: "AboutPage", contact: "ContactPage", collection: "CollectionPage", articles: "CollectionPage" } -%}
 {%- set webpage = { "@type": types[ldKind] or "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": headTitle or title, "description": description,
     "inLanguage": site.lang, "isPartOf": { "@id": siteId }, "dateModified": updated | isoDay if updated else undefined,
     "primaryImageOfPage": { "@id": site.url + "/#headshot" } if ldKind == "about" else { "@type": "ImageObject", "url": site.url + (ogImage or site.ogImage), "width": 1200, "height": 630 } } -%}
 {%- if ldKind == "about" -%}{%- set webpage = webpage | merge({ "mainEntity": { "@id": a.id } }) -%}
 {%- elif ldKind == "home" or ldKind == "contact" -%}{%- set webpage = webpage | merge({ "about": { "@id": orgId } }) -%}
 {%- elif ldKind == "services" -%}{%- set webpage = webpage | merge({ "about": { "@id": orgId }, "mainEntity": { "@type": "ItemList", "itemListElement": services | ldList } }) -%}
+{%- elif ldKind == "articles" -%}{%- set list = [] -%}
+  {%- for p in collections.posts -%}{%- set _ = list.push({ "@type": "ListItem", "position": loop.index, "url": site.url + p.url, "name": p.data.title }) -%}{%- endfor -%}
+  {%- set webpage = webpage | merge({ "about": { "@id": a.id }, "mainEntity": { "@type": "ItemList", "itemListElement": list } }) -%}
+{%- elif ldKind == "article" -%}
+  {%- set refs = content | references -%}
+  {%- set post = { "@type": "BlogPosting", "@id": canonical + "#article", "headline": title, "description": description, "url": canonical, "inLanguage": site.lang,
+      "datePublished": date | dateToRfc3339, "dateModified": (updated or date) | dateToRfc3339, "author": { "@id": a.id }, "publisher": { "@id": orgId },
+      "mainEntityOfPage": { "@id": canonical + "#webpage" }, "image": { "@type": "ImageObject", "url": site.url + (ogImage or site.ogImage), "width": 1200, "height": 630 },
+      "wordCount": content | words, "keywords": topics if topics and topics.length else undefined, "citation": refs if refs.length else undefined } -%}
+  {%- set webpage = webpage | merge({ "mainEntity": { "@id": canonical + "#article" }, "dateModified": (updated or date) | isoDay }) -%}
 {%- endif -%}
 {%- if page.url == "/" -%}
   {%- set graph = [website, webpage, org, person] -%}
@@ -42,8 +52,11 @@
   {%- set webpage = webpage | merge({ "breadcrumb": { "@id": canonical + "#breadcrumb" } }) -%}
   {%- set crumbs = { "@type": "BreadcrumbList", "@id": canonical + "#breadcrumb", "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/" }, { "@type": "ListItem", "position": 2, "name": title, "item": canonical }] } -%}
+  {%- if ldKind == "article" -%}{%- set crumbs = crumbs | merge({ "itemListElement": [ { "@type": "ListItem", "position": 1, "name": "Home", "item": site.url + "/" },
+      { "@type": "ListItem", "position": 2, "name": "Articles", "item": site.url + "/articles/" }, { "@type": "ListItem", "position": 3, "name": title, "item": canonical }] }) -%}{%- endif -%}
   {%- set graph = [webpage, crumbs, website] -%}
-  {%- set _ = graph.push(org if ldKind == "about" else orgShort) -%}{%- set _ = graph.push(person if ldKind == "about" else personShort) -%}
+  {%- set _ = graph.push(org if ldKind == "about" else orgShort) -%}{%- set _ = graph.push(person if ldKind == "about" or ldKind == "article" or ldKind == "articles" else personShort) -%}
+  {%- if ldKind == "article" -%}{%- set _ = graph.push(post) -%}{%- endif -%}
   {%- if ldKind == "services" -%}{%- for s in services -%}{%- set _ = graph.push(s) -%}{%- endfor -%}{%- endif -%}
 {%- endif %}
   {%- if not noindex %}

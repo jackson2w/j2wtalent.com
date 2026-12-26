@@ -24,8 +24,12 @@ export default {
   colorScheme: "light",
   ogImage: "/img/og/home-2026-12.jpg",
   ogImageAlt: "Jackson Talent Strategies. I help leaders hear (and act on) what their teams are telling them. Willie Jackson, smiling",
-  feed: null,
-  launched: true,
+  feed: "/feed.xml",
+  launched: !process.env.J2W_PREVIEW,   // J2W_PREVIEW=1: a private preview (noindex, no caching), never the live site
+  preview: !!process.env.J2W_PREVIEW,
+  // Email signup under each article: the number in the Kit form's address. The box stays hidden until this is set
+  // (functions/subscribe.js holds the same number).
+  kitForm: null,
   // Contact form (unchanged from the live site, 2026-11-19): Turnstile widget, honeypot `website`, POST /contact.
   turnstileSitekey: "0x4AAAAAAGI_7aWaw1JTf3Vp",
   fonts: [
@@ -38,6 +42,7 @@ export default {
   nav: [
     { label: "Services", url: "/services/" },
     { label: "Work", url: "/work/" },
+    { label: "Articles", url: "/articles/" },
     { label: "About", url: "/about/" },
     { label: "Contact", url: "/contact/" },
   ],

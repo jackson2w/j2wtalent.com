@@ -1,0 +1,11 @@
+{#- Email signup (Kit). Hidden until site.kitForm is set; a private preview shows it so it can be reviewed. -#}
+{%- if site.kitForm or site.preview %}
+<section class="band {{ signupOn or "mist" }} signup" id="subscribe" aria-labelledby="subscribe-h">
+  <h2 id="subscribe-h">Get new articles by email</h2>
+  <form action="/subscribe" method="post">
+    <p class="field"><label for="sub-email">Email</label><input id="sub-email" type="email" name="email_address" autocomplete="email" required maxlength="200"></p>
+    <p class="hp" aria-hidden="true"><label for="sub-website">Leave this empty</label><input id="sub-website" type="text" name="website" tabindex="-1" autocomplete="off"></p>
+    <button class="btn" type="submit">Subscribe</button>
+  </form>
+</section>
+{%- endif %}

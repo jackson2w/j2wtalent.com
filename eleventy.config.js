@@ -3,7 +3,7 @@
 import rss from "@11ty/eleventy-plugin-rss";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ public: "/" });          // _redirects, favicons, icons/ (_headers is generated)
@@ -11,7 +11,27 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/fonts");
   eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/img/og");                // share images stay plain JPGs at a fixed URL
+  eleventyConfig.addPassthroughCopy("src/img/articles");          // article photos at a fixed URL, for the feed
   eleventyConfig.ignores.add("src/_data/**");
+  // Articles: one Markdown file each in src/articles/, written there by the publisher from Will's notes. The section, its
+  // menu entry and its feed link appear with the first article and not before.
+  const hasArticles = existsSync("src/articles") && readdirSync("src/articles").some((f) => f.endsWith(".md"));
+  eleventyConfig.addGlobalData("hasArticles", hasArticles);
+  eleventyConfig.amendLibrary("md", (md) => md.set({ html: false, linkify: true, typographer: true }));
+  eleventyConfig.addCollection("posts", (api) => api.getFilteredByGlob("src/articles/*.md").sort((a, b) => b.date - a.date || a.url.localeCompare(b.url)));
+  eleventyConfig.addFilter("longDate", (d) => new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/Chicago" }));
+  const words = (html) => String(html).replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
+  eleventyConfig.addFilter("words", words);
+  eleventyConfig.addFilter("minutes", (html) => Math.max(1, Math.round(words(html) / 230)));
+  // The items under a "References" heading, as plain text, for the citation list in the structured data
+  eleventyConfig.addFilter("references", (html) => {
+    const m = String(html).split(/<h2[^>]*>\s*(?:References|Sources)\s*<\/h2>/i)[1];
+    if (!m) return [];
+    return [...m.split(/<h2/i)[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => x[1].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim());
+  });
+  eleventyConfig.addFilter("absolute", (html) => String(html).replace(/(href|src)="\//g, `$1="https://j2wtalent.com/`).replace(/]]>/g, "]]&gt;"));
+  eleventyConfig.addFilter("httpDate", (d) => new Date(d).toUTCString());
+  eleventyConfig.addFilter("yaml", (s) => JSON.stringify(String(s ?? "")));
   // Every <img> becomes AVIF -> WebP -> JPEG <picture> at several widths, sized, lazy by default.
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     formats: ["avif", "webp", "jpeg"],

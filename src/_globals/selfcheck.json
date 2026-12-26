@@ -1,0 +1,19 @@
+{
+  "areas": [
+    { "id": "telling", "title": "Are people telling you?",
+      "questions": ["Has someone on your team told you something you didn’t want to hear?", "Has someone disagreed with you in front of others?", "Did you hear about a problem early enough to do something about it?", "Has someone two or more levels below you given you bad news directly?"],
+      "clear": "By your account, hard news is reaching you.",
+      "gap": "Hard news may not be reaching you, or it’s reaching you late.",
+      "try": "Ask one person two levels below you: “What should I know that nobody has told me?” Listen, say thank you, and don’t explain." },
+    { "id": "matter", "title": "Do they see it matter?",
+      "questions": ["Have you changed something because of what someone told you?", "Did you tell them you changed it?", "When you said no to an idea, did you explain why?"],
+      "clear": "By your account, people can see what happens after they speak up.",
+      "gap": "People may not see that speaking up changes anything.",
+      "try": "Tell your team about one thing you changed because someone spoke up. If you said no to an idea, tell them why." },
+    { "id": "first", "title": "Do you go first?",
+      "questions": ["Have you told your team about criticism you were given?"],
+      "clear": "You’ve shown your team that you can take criticism.",
+      "gap": "Your team may not know that you can take criticism.",
+      "try": "Tell your team about one piece of criticism you were given and what you’re doing about it." }
+  ]
+}

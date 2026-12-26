@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
     project auto-injects Cloudflare Web Analytics, so its two hosts are always allowed (as on the live site since 11-19). The contact form
     closes every page, so Turnstile's script and frame are allowed everywhere. No Trusted Types: the widget sets a
     <script>'s text, which require-trusted-types-for blocks. -#}
-{%- set cspBase = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" %}
+{%- set cspBase = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'inline-speculation-rules' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; manifest-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'self' https://app.kit.com; frame-ancestors 'none'; upgrade-insecure-requests" %}
   Content-Security-Policy: {{ cspBase | safe }}
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
@@ -28,8 +28,15 @@ eleventyExcludeFromCollections: true
 https://:project.pages.dev/*
   X-Robots-Tag: noindex
 
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
 # Share images must load on LinkedIn, X, Messages etc.
 /img/og/*
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+# Article photos load inside feed readers and emails.
+/img/articles/*
   ! Cross-Origin-Resource-Policy
   Cross-Origin-Resource-Policy: cross-origin
 {%- if site.launched %}

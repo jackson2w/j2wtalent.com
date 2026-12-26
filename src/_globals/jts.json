@@ -19,6 +19,26 @@
       "case": "global-hedge-fund"
     }
   ],
+  "results": [
+    {
+      "title": "Decisions people back",
+      "proof": "A new strategic framework, endorsed unanimously by the board.",
+      "link": "Grant-making nonprofit",
+      "case": "grant-making-nonprofit"
+    },
+    {
+      "title": "Key people who stay",
+      "proof": "Two senior leaders who had signaled departures chose to stay.",
+      "link": "Grant-making nonprofit",
+      "case": "grant-making-nonprofit"
+    },
+    {
+      "title": "Change that lasts",
+      "proof": "One manager competency model, adopted across 14 markets.",
+      "link": "Multinational media company",
+      "case": "multinational-media-company"
+    }
+  ],
   "cases": [
     {
       "sector": "Grant-making nonprofit",
@@ -99,6 +119,7 @@
   "formats": [
     {
       "name": "Diagnosis",
+      "url": "#diagnosis",
       "text": "Interviews, observation, and your existing data, to find out what people haven’t told you."
     },
     {

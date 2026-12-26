@@ -1,0 +1,26 @@
+---
+layout: base.njk
+---
+{#- One article. The words come from src/articles/<name>.md, which the publisher writes from Will's note. -#}
+<article class="article">
+  <header class="page violet long">
+    <p class="up"><a href="/articles/">Articles</a></p>
+    <h1>{{ title }}</h1>
+    <p class="lede">{{ description }}</p>
+    <p class="by">By <a href="/about/" rel="author">{{ site.author.name }}</a>, <time datetime="{{ date | dateToRfc3339 }}">{{ date | longDate }}</time>. {% if updated and (updated | longDate) != (date | longDate) %}Updated <time datetime="{{ updated | dateToRfc3339 }}">{{ updated | longDate }}</time>. {% endif %}{{ content | minutes }}&nbsp;minute read.</p>
+  </header>
+  <div class="band white prose copy">
+{{ content | safe }}
+  </div>
+</article>
+<section class="band mist writer" aria-labelledby="writer-h">
+  <img class="face" src="/img/willie-jackson-2026-face.jpg" alt="Willie Jackson smiling" eleventy:widths="160,320" sizes="152px">
+  <div><h2 id="writer-h">{{ site.author.name }}</h2>
+  <p>I’m an executive advisor, expert facilitator and keynote speaker. I work with executives and HR leaders on high-stakes change. <a href="/about/">More about me</a></p></div>
+</section>
+{% set signupOn = "white" %}{% include "signup.njk" %}
+{% set newer = collections.posts | getPreviousCollectionItem %}{% set older = collections.posts | getNextCollectionItem %}
+{%- if newer or older %}<nav class="band mist more" aria-label="More articles">
+  {%- if older %}<p><span class="sector">Previous</span><a href="{{ older.url }}" rel="prev">{{ older.data.title }}</a></p>{% endif %}
+  {%- if newer %}<p><span class="sector">Next</span><a href="{{ newer.url }}" rel="next">{{ newer.data.title }}</a></p>{% endif %}
+</nav>{% endif %}

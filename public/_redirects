@@ -6,3 +6,8 @@
 # The privacy page was removed 2026-12-25 (Will).
 /privacy / 301
 /privacy/ / 301
+# Addresses feed readers try.
+/feed /feed.xml 301
+/feed/ /feed.xml 301
+/rss /feed.xml 301
+/rss.xml /feed.xml 301

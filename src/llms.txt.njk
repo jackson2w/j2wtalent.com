@@ -14,12 +14,22 @@ Willie Jackson works with executives and HR leaders on high-stakes change. Based
 {% endfor %}
 Formats: {% for f in jts.formats %}{{ f.name }}{% if not loop.last %}, {% endif %}{% endfor %}.
 
+## Diagnosis
+
+Find out what people haven't told you, in about four weeks: 10 to 15 private conversations, a meeting or two, and existing survey data. Ends with a private briefing and a short written summary. {{ site.url }}/services/#diagnosis
+
 ## Selected work
 
 {% for c in jts.cases %}- [{{ c.title }}]({{ site.url }}/work/#{{ c.slug }}): {{ c.sector }}. {{ c.focus }}.
 {% endfor %}
-## Pages
+{% if hasArticles %}## Articles
+
+By Willie Jackson. Each one is also plain Markdown: add index.md to its address. RSS: {{ site.url }}{{ site.feed }}
+
+{% for p in collections.posts %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url }}index.md): {{ p.data.description | safe }}
+{% endfor %}
+{% endif %}## Pages
 
 - [Home]({{ site.url }}/)
-{% for p in collections.all | sort(false, true, "url") %}{% if p.url != "/" and not p.data.noindex %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }}): {{ p.data.description }}
+{% for p in collections.all | sort(false, true, "url") %}{% if p.url != "/" and not p.data.noindex and p.data.ldKind != "article" %}- [{{ p.data.title }}]({{ site.url }}{{ p.url }}): {{ p.data.description }}
 {% endif %}{% endfor %}

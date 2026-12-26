@@ -7,13 +7,16 @@
   <link rel="stylesheet" href="{{ '/css/style.css' | fp }}">
   <script src="{{ '/js/site.js' | fp }}" defer data-cfasync="false"></script>
   <script src="{{ '/js/contact.js' | fp }}" defer data-cfasync="false"></script>
+  {%- if page.url == "/self-check/" %}
+  <script src="{{ '/js/self-check.js' | fp }}" defer data-cfasync="false"></script>
+  {%- endif %}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   {% set markCurrent = page.url == "/" %}{% include "mark.njk" %}
   <nav aria-label="Main">
-    {%- for n in site.nav %}<a href="{% if n.url == '/contact/' %}#contact{% else %}{{ n.url }}{% endif %}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor -%}
+    {%- for n in site.nav %}{% if n.url != "/articles/" or hasArticles %}<a href="{% if n.url == '/contact/' %}#contact{% else %}{{ n.url }}{% endif %}"{% if page.url == n.url %} aria-current="page"{% elif ldKind == "article" and n.url == "/articles/" %} aria-current="true"{% endif %}>{{ n.label }}</a>{% endif %}{% endfor -%}
   </nav>
 </header>
 <main id="main">
@@ -22,7 +25,7 @@
 </main>
 <footer class="foot">
   <nav aria-label="Footer">
-    {%- for n in site.nav %}<a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a>{% endfor -%}
+    {%- for n in site.nav %}{% if n.url != "/articles/" or hasArticles %}<a href="{{ n.url }}"{% if page.url == n.url %} aria-current="page"{% elif ldKind == "article" and n.url == "/articles/" %} aria-current="true"{% endif %}>{{ n.label }}</a>{% endif %}{% endfor -%}
   </nav>
   <p class="foot-line">Based in Dallas, working with clients globally.</p>
   {% set markCurrent = false %}{% include "mark.njk" %}

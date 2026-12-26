@@ -1,0 +1,24 @@
+---js
+{
+  layout: "base.njk",
+  permalink: (data) => (data.hasArticles ? "/articles/" : false),
+  eleventyExcludeFromCollections: false,
+  title: "Articles",
+  headTitle: "Articles on Speaking Up and Leading Change · Willie Jackson",
+  ogTitle: "Articles",
+  description: "Willie Jackson on why leaders miss what their teams know, and how to hear it in time. Practical articles for executives and HR leaders.",
+  ldKind: "articles",
+  eleventyComputed: {   // the list changes when an article does
+    updated: (data) => { const d = (data.collections?.posts ?? []).map((p) => +new Date(p.data.updated ?? p.date)); return new Date(d.length ? Math.max(...d) : Date.now()); },
+  },
+}
+---
+<header class="page violet"><h1>Articles</h1></header>
+<section class="band white posts">
+  <h2 class="vh">All articles</h2>
+  <ul>{% for p in collections.posts %}
+    <li><p class="sector"><time datetime="{{ p.date | dateToRfc3339 }}">{{ p.date | longDate }}</time></p><h3><a href="{{ p.url }}">{{ p.data.title }}</a></h3><p>{{ p.data.description }}</p></li>{% endfor %}
+  </ul>
+  <p class="follow"><a href="{{ site.feed }}">Follow by RSS</a></p>
+</section>
+{% include "signup.njk" %}

@@ -1,0 +1,18 @@
+---
+pagination: { data: collections.posts, size: 1, alias: post }
+permalink: "{{ post.url }}index.md"
+eleventyExcludeFromCollections: true
+---
+{#- The same article as plain Markdown, for AI tools that ask for it (functions/_middleware.js). -#}
+---
+title: {{ post.data.title | yaml | safe }}
+description: {{ post.data.description | yaml | safe }}
+author: {{ site.author.name }}, {{ site.name }}
+published: {{ post.date | dateToRfc3339 }}
+{% if post.data.updated %}updated: {{ post.data.updated | dateToRfc3339 }}
+{% endif %}url: {{ site.url }}{{ post.url }}
+---
+
+# {{ post.data.title | safe }}
+
+{{ post.rawInput | trim | replace("](/", "](" + site.url + "/") | safe }}
