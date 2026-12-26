@@ -27,7 +27,7 @@
 {%- set website = { "@type": "WebSite", "@id": siteId, "url": site.url + "/", "name": site.name, "description": site.description,
     "inLanguage": site.lang, "publisher": { "@id": orgId } } -%}
 {%- set orgShort = { "@type": "Organization", "@id": orgId, "name": site.org.name, "url": site.url + "/", "founder": { "@id": a.id } } -%}
-{%- set personShort = { "@type": "Person", "@id": a.id, "name": a.name, "url": a.url } -%}
+{%- set personShort = { "@type": "Person", "@id": a.id, "name": a.name, "url": a.url, "image": photo } -%}
 {%- set types = { home: "WebPage", about: "AboutPage", contact: "ContactPage", collection: "CollectionPage" } -%}
 {%- set webpage = { "@type": types[ldKind] or "WebPage", "@id": canonical + "#webpage", "url": canonical, "name": headTitle or title, "description": description,
     "inLanguage": site.lang, "isPartOf": { "@id": siteId }, "dateModified": updated | isoDay if updated else undefined,
