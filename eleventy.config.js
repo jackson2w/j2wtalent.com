@@ -23,7 +23,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("fp", (url) => url + "?v=" + createHash("sha256").update(readFileSync("src" + url)).digest("hex").slice(0, 10));
   // security.txt Expires: midnight UTC one year after the build date (RFC 9116 wants < 1 year; a deploy renews it)
   eleventyConfig.addFilter("yearFromBuild", () => { const d = new Date(); d.setUTCFullYear(d.getUTCFullYear() + 1); return d.toISOString().slice(0, 10) + "T00:00:00Z"; });
-  eleventyConfig.addFilter("readablePrivacyDate", (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }));
   eleventyConfig.addFilter("stripTags", (s) => String(s).replace(/<[^>]+>/g, ""));
   // JSON-LD helpers: 2026-12-25 from a front matter date, a copy of an object with more keys, numbered references to nodes
   eleventyConfig.addFilter("isoDay", (d) => new Date(d).toISOString().slice(0, 10));

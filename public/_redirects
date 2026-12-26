@@ -3,3 +3,6 @@
 # The workshops list became one line on Services in the 2026-12 redesign.
 /workshops /services/ 301
 /workshops/* /services/ 301
+# The privacy page was removed 2026-12-25 (Will).
+/privacy / 301
+/privacy/ / 301

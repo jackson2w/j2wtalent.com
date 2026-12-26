@@ -5,7 +5,7 @@ const { chromium } = require("playwright"), fs = require("fs"), { spawn } = requ
 const local = process.argv[2] === "local", base = local ? "http://localhost:8126" : process.argv[2], out = process.argv[3];
 fs.mkdirSync(out, { recursive: true });
 const srv = local ? spawn("python3", ["-m", "http.server", "8126", "-d", "_site"], { stdio: "ignore" }) : null;
-const pages = { home: "/", services: "/services/", work: "/work/", about: "/about/", contact: "/contact/", privacy: "/privacy/", notfound: "/404.html" };
+const pages = { home: "/", services: "/services/", work: "/work/", about: "/about/", contact: "/contact/", notfound: "/404.html" };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function read() {
@@ -33,7 +33,7 @@ function read() {
   const fail = (...a) => { bad++; console.log("FAIL", ...a); };
   for (const w of [1440, 1024, 768, 390, 320]) for (const [n, u] of Object.entries(pages)) {
     const p = await b.newPage({ viewport: { width: w, height: 900 } }), errs = [];
-    p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && errs.push(m.text()));
+    p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => m.type() === "error" && !/status of 404/.test(m.text()) && !/cloudflareinsights/.test(m.location().url) && errs.push(m.text()));
     await p.goto(base + u); await p.evaluate(() => document.fonts.ready);
     const jump = (y) => p.evaluate((v) => scrollTo({ top: v, behavior: "instant" }), y);
     for (let y = 0, H = await p.evaluate(() => document.body.scrollHeight); y < H; y += 500) { await jump(y); await wait(50); }

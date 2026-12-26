@@ -25,7 +25,6 @@ export default {
   ogImage: "/img/og/home-2026-12.jpg",
   ogImageAlt: "Jackson Talent Strategies. I help leaders hear (and act on) what their teams are telling them. Willie Jackson, smiling",
   feed: null,
-  privacy: { controller: "Willie Jackson", contact: "security@jackson2w.com", updated: "2026-12-25" },
   launched: true,
   // Contact form (unchanged from the live site, 2026-11-19): Turnstile widget, honeypot `website`, POST /contact.
   turnstileSitekey: "0x4AAAAAAGI_7aWaw1JTf3Vp",
@@ -35,9 +34,6 @@ export default {
   ],
   fontExtraText: "“”‘’…·—",
   analyticsToken: null,
-  // The j2wtalent.com zone injects Cloudflare Web Analytics itself (automatic setup, seen live 2026-11-19), so the
-  // privacy page must disclose it even though the site sets no token.
-  analyticsZoneInjected: true,
   ai: { search: "yes", aiInput: "yes", aiTrain: "no" },
   nav: [
     { label: "Services", url: "/services/" },

@@ -191,9 +191,8 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
 .cf-turnstile:empty{display:none}.hp{position:absolute;left:-9999px}.form-status{font-size:1.25rem;font-weight:600}
 .btn:disabled{opacity:.6;cursor:default}
 
-/* plain text pages: Privacy and the 404 */
+/* plain text: the 404 */
 .prose>*{max-width:36em}.prose p{font-size:1.25rem;line-height:1.55}.prose p+p{margin-top:var(--grt-space-sm)}
 .prose h2{margin:var(--grt-space-lg) 0 var(--grt-space-sm)}
 picture{display:block}
 .services .proof{margin-top:.7rem;font-size:1.125rem;font-style:italic}
-.send .fine{flex-basis:100%;font-size:1.05rem}
