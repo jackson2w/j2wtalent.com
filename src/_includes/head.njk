@@ -3,7 +3,9 @@
     it should say more), description (required), ogImage, ogImageAlt, ogType ("article" for posts),
     ldKind ("home" | "about" | "services" | "collection" | "contact"), date, breadcrumbs ([{name, url}], excluding home), noindex. -#}
 {%- set canonical = site.url + page.url -%}
-{%- set fullTitle = headTitle or (title + " · " + site.name) -%}
+{#- Google cuts a title at about 580px (roughly 60 characters): a long article title goes without the site name, which og:site_name still carries. -#}
+{%- set withSite = title + " · " + site.name -%}
+{%- set fullTitle = headTitle or (title if ldKind == "article" and withSite.length > 58 else withSite) -%}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ fullTitle }}</title>

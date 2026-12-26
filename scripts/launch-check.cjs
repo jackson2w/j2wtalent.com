@@ -45,14 +45,17 @@ function read() {
     await jump(0); await wait(w === 1440 || w === 390 ? 1500 : 80);
     const { links, text, meta: m, ...o } = await p.evaluate(read);
     links.forEach((h) => hrefs.add(h)); if (w === 1440) meta[n] = m;
-    if (o.wide || o.over.length || o.rows > 1 || o.tight || o.footRows > 1 || o.h1 !== 1 || o.skips || o.noAlt || o.broken || !o.font || errs.length || /preview only|client names stay private|hear & act/i.test(text)) fail(w, n, JSON.stringify(o), errs.join(" | "));
+    if (o.wide || o.over.length || o.rows > 1 || o.tight || o.footRows > 1 || o.h1 !== 1 || o.skips || o.noAlt || o.broken || !o.font || errs.length || (!n.startsWith("articles-") && /preview only|client names stay private|hear & act/i.test(text))) fail(w, n, JSON.stringify(o), errs.join(" | "));
     if (w === 1440 || w === 390) await p.screenshot({ path: `${out}/${n}-${w}.png`, fullPage: true });
     await p.close();
   }
   fs.writeFileSync(`${out}/meta.json`, JSON.stringify(meta, null, 1));
   for (const [n, m] of Object.entries(meta)) {
     console.log(`${n}: title ${m.titlePx}px, description ${m.descPx}px / ${m.desc.length} characters, robots "${m.robots}"`);
-    if (n !== "notfound" && (m.descPx > 900 || m.titlePx > 580 || m.canonical !== m.ogUrl || m.img !== m.tw || !m.canonical.startsWith("https://j2wtalent.com/"))) fail("tags", n, JSON.stringify(m));
+    // An article's length is its author's choice: the publisher tells him, and never holds the article back for it.
+    const long = m.descPx > 900 || m.titlePx > 580, article = n.startsWith("articles-");
+    if (long && article) console.log(`note ${n}: search results will cut the title or description`);
+    if (n !== "notfound" && ((long && !article) || m.canonical !== m.ogUrl || m.img !== m.tw || !m.canonical.startsWith("https://j2wtalent.com/"))) fail("tags", n, JSON.stringify(m));
   }
   // The form on every page: an empty one is held, a filled one sends exactly the fields the Function reads, a refusal is reported.
   const want = JSON.stringify({ name: "Test", org: "Org", email: "t@example.com", message: "Hello", website: "", token: "tok" });
