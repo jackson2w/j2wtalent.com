@@ -3,17 +3,20 @@
     {
       "title": "Organizational Change Facilitation",
       "body": "Guiding executive teams and entire workforces through complex transitions with clarity and alignment.",
-      "slug": "organizational-change-facilitation"
+      "slug": "organizational-change-facilitation",
+      "case": "grant-making-nonprofit"
     },
     {
       "title": "Leadership Development",
       "body": "Equipping leaders with the emotional intelligence and strategic frameworks they need in high-pressure environments.",
-      "slug": "leadership-development"
+      "slug": "leadership-development",
+      "case": "multinational-media-company"
     },
     {
       "title": "Talent Strategy",
       "body": "Redesigning how you attract, develop, and enable people when the old playbooks no longer apply.",
-      "slug": "talent-strategy"
+      "slug": "talent-strategy",
+      "case": "global-hedge-fund"
     }
   ],
   "cases": [
@@ -94,6 +97,10 @@
     "Man Group"
   ],
   "formats": [
+    {
+      "name": "Diagnosis",
+      "text": "Interviews, observation, and your existing data, to find out what people haven’t told you."
+    },
     {
       "name": "Interactive Keynotes",
       "text": "High-energy, bespoke sessions that leave a lasting impact."

@@ -11,7 +11,7 @@ updated: 2026-12-25
 {% for c in jts.cases %}<article class="band {% if loop.index is odd %}white{% else %}mist{% endif %} case" id="{{ c.slug }}" aria-labelledby="{{ c.slug }}-h">
   <p class="sector">{{ c.sector }}. {{ c.focus }}.</p>
   <h2 id="{{ c.slug }}-h">{{ c.title }}</h2>
-  <div class="three"><section><h3>The situation</h3><p>{{ c.situation }}</p></section><section><h3>What we did</h3><p>{{ c.engagement }}</p></section><section><h3>What changed</h3><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul></section></div>
+  <div class="three"><section><h3>The Situation</h3><p>{{ c.situation }}</p></section><section><h3>What I Did</h3><p>{{ c.engagement }}</p></section><section><h3>What Changed</h3><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul></section></div>
 </article>
 {% endfor %}<section class="band mist voices"><h2>What Clients Say</h2>
   {% for t in jts.testimonials %}<figure{% if loop.first %} class="lead"{% endif %}><blockquote><p>“{{ t.quote }}”</p></blockquote><figcaption>{{ t.who }}, {{ t.org }}</figcaption></figure>{% endfor %}

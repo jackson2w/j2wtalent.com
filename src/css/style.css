@@ -147,15 +147,21 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
 .js .go>.on{transform:none;transition:transform .7s var(--ease)}
 .js .go>.off{visibility:visible;transform:translateY(-105%);transition:transform .7s var(--ease),visibility 0s .7s}
 
+/* pause and play for that sentence: two bars, or a triangle once paused */
+.hold{width:1.75rem;height:1.75rem;margin-left:.3rem;padding:0;border:0;border-radius:50%;background:none;color:var(--lilac);cursor:pointer;vertical-align:middle;position:relative;top:-.08em}
+.hold::before{content:"";position:absolute;inset:0;margin:auto;width:.6rem;height:.75rem;background:linear-gradient(90deg,currentColor 35%,transparent 35% 65%,currentColor 65%)}
+.hold.held::before{background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.hold:hover{color:var(--white)}.hold:focus-visible{outline:2px solid var(--white);outline-offset:0}
+
 /* one gesture for links: a line draws in from the left and leaves to the right */
-.top nav a,.foot nav a,.services h3 a,.work h3 a,.ways dt a,.story a{--w:2px;--y:100%;text-decoration:none;background:linear-gradient(var(--line,currentColor),var(--line,currentColor)) 100% var(--y)/0 var(--w) no-repeat;transition:background-size .5s var(--ease),color .3s}
+.top nav a,.foot nav a,.services h3 a,.work h3 a,.ways dt a,.proof a,.story a{--w:2px;--y:100%;text-decoration:none;background:linear-gradient(var(--line,currentColor),var(--line,currentColor)) 100% var(--y)/0 var(--w) no-repeat;transition:background-size .5s var(--ease),color .3s}
 .top nav a{--line:var(--lilac);--y:calc(100% - .4rem)}.foot nav a{--line:var(--lilac);--y:calc(100% - .35rem)}
 .services h3 a{--w:.05em;--y:calc(100% - .1em)}
 .top nav a[aria-current],.foot nav a[aria-current]{background-size:100% var(--w)}
-.work h3 a,.ways dt a,.story a{background:linear-gradient(var(--violet),var(--violet)) 100% var(--y)/0 var(--w) no-repeat,linear-gradient(var(--lilac),var(--lilac)) 0 var(--y)/100% var(--w) no-repeat}
-.work h3 a{--w:.06em;--y:calc(100% - .12em)}.story a{--y:calc(100% - .1em)}
+.work h3 a,.ways dt a,.proof a,.story a{background:linear-gradient(var(--violet),var(--violet)) 100% var(--y)/0 var(--w) no-repeat,linear-gradient(var(--lilac),var(--lilac)) 0 var(--y)/100% var(--w) no-repeat}
+.work h3 a{--w:.06em;--y:calc(100% - .12em)}:is(.story,.proof) a{--y:calc(100% - .1em)}
 :is(.top nav,.foot nav,.services h3) a:is(:hover,:focus-visible){background-size:100% var(--w);background-position-x:0}
-:is(.work h3,.ways dt,.story) a:is(:hover,:focus-visible){background-size:100% var(--w),100% var(--w);background-position-x:0,0}
+:is(.work h3,.ways dt,.proof,.story) a:is(:hover,:focus-visible){background-size:100% var(--w),100% var(--w);background-position-x:0,0}
 .work h3 a:hover{color:var(--violet)}
 .top nav a:hover{text-decoration:none}
 /* the drawn lines break around letters that hang below them: a halo in the section's own color */
@@ -189,3 +195,5 @@ h2{font-size:clamp(1.8rem,3vw,var(--grt-scale-3));line-height:1.1}
 .prose>*{max-width:36em}.prose p{font-size:1.25rem;line-height:1.55}.prose p+p{margin-top:var(--grt-space-sm)}
 .prose h2{margin:var(--grt-space-lg) 0 var(--grt-space-sm)}
 picture{display:block}
+.services .proof{margin-top:.7rem;font-size:1.125rem;font-style:italic}
+.send .fine{flex-basis:100%;font-size:1.05rem}

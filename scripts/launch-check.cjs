@@ -64,6 +64,11 @@ function read() {
     await p.close();
   }
   console.log("form tried on", Object.keys(pages).length, "pages, accepted and refused");
+  // The hero sentence: the button holds it and lets it go again; absent when motion is off.
+  { const p = await b.newPage({ viewport: { width: 1280, height: 900 } }); await p.goto(base); const on = () => p.textContent(".go .on"), first = await on();
+    await p.click(".hold"); await p.mouse.move(5, 5); await wait(9500); if ((await on()) !== first) fail("pause did not hold the sentence");
+    await p.click(".hold"); await p.mouse.move(5, 5); await wait(6500); if ((await on()) === first) fail("play did not resume the sentence"); await p.close();
+    const q = await b.newPage({ reducedMotion: "reduce" }); await q.goto(base); if (await q.isVisible(".hold")) fail("pause button shown with motion off"); await q.close(); console.log("pause button tried"); }
   const p = await b.newPage(); let k = 0;
   for (const h of hrefs) { if (!h.startsWith(base)) continue; k++; const [u, f] = h.split("#"), r = await p.goto(u), st = r ? r.status() : 200;
     if (st !== 200 || (f && !(await p.evaluate((i) => !!document.getElementById(i), f)))) fail("link", h, st); }
